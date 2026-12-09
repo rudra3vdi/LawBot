@@ -30,9 +30,9 @@ The system follows a modular RAG pipeline separating document processing, retrie
 
 - PDF ingestion and text extraction
 - Recursive chunking with overlap for better semantic retrieval
-- Embedding generation using Ollama
+- Embedding generation using Sentence Transformers (`all-MiniLM-L6-v2`)
 - FAISS-based vector similarity search
-- Configurable LLM backend (Local or Groq API)
+- Configurable LLM backend: Groq API (cloud), Ollama (local) or Hugging Face Transformers (local)
 - Strict prompt design to prevent hallucinated responses
 - Persistent local vector storage
 
@@ -44,7 +44,7 @@ The system follows a modular RAG pipeline separating document processing, retrie
 1. Upload PDF document.
 2. Extract text using PDFPlumber.
 3. Split text into overlapping chunks.
-4. Generate embeddings using `nomic-embed-text`.
+4. Generate embeddings using `all-MiniLM-L6-v2`.
 5. Store embeddings in a FAISS vector index.
 
 ### Query Processing Phase
@@ -63,9 +63,9 @@ The system follows a modular RAG pipeline separating document processing, retrie
 | Frontend | Streamlit |
 | Orchestration | LangChain |
 | Vector Store | FAISS |
-| Embeddings | Ollama (`nomic-embed-text`) |
-| Local LLM | Ollama (`deepseek-r1:1.5b`) |
+| Embeddings | Sentence Transformers (`all-MiniLM-L6-v2`) |
 | Cloud LLM | Groq API (`llama-3.3-70b-versatile`) |
+| Local LLM | Ollama (`deepseek-r1:1.5b`) or Hugging Face (`Qwen/Qwen2.5-0.5B-Instruct`) |
 | PDF Loader | PDFPlumber |
 
 ---
@@ -79,6 +79,7 @@ LawBot/
 ├── rag_pipeline.py       # Retrieval and LLM integration
 ├── vector_database.py    # PDF processing and FAISS management
 ├── requirements.txt
+├── .env.example          # Configuration template (copy to .env)
 ├── pdfs/                 # Uploaded documents
 └── vectorstore/          # Persisted FAISS index
 ```
@@ -90,7 +91,7 @@ LawBot/
 ### 1. Clone the Repository
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/rudra3vdi/LawBot.git
 cd LawBot
 ```
 
@@ -114,54 +115,31 @@ source venv/bin/activate
 
 ### 3. Install Dependencies
 
-Create `requirements.txt`:
-
-```
-streamlit
-python-dotenv
-langchain
-langchain-community
-langchain-core
-langchain-ollama
-langchain-text-splitters
-faiss-cpu
-pdfplumber
-langchain-groq
-```
-
-Install dependencies:
-
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Local LLM Setup (Ollama)
+### 4. Choose an LLM Backend
 
-Install Ollama from:
-
-https://ollama.com/download
-
-Pull required models:
+Copy the configuration template:
 
 ```bash
-ollama pull deepseek-r1:1.5b
-ollama pull nomic-embed-text
+cp .env.example .env        # Windows: copy .env.example .env
 ```
 
-### 5. Cloud LLM Setup (Groq)
+Then pick one backend with `LLM_PROVIDER` in `.env`:
 
-1. Create a `.env` file:
+| `LLM_PROVIDER` | What you need |
+|----------------|---------------|
+| `groq` (cloud, best answers) | A free API key from https://console.groq.com/keys in `GROQ_API_KEY` |
+| `ollama` (local) | Ollama from https://ollama.com/download, then `ollama pull deepseek-r1:1.5b` |
+| `huggingface` (local) | Nothing extra; the model is downloaded on first run |
 
-```
-GROQ_API_KEY=your_api_key_here
-```
+If `LLM_PROVIDER` is left empty, LawBot uses Groq when `GROQ_API_KEY` is set and the local Hugging Face model otherwise. Model names can be changed with `GROQ_MODEL`, `OLLAMA_MODEL` and `HF_MODEL`.
 
-2. In `rag_pipeline.py`, enable Groq:
+The embedding model is downloaded automatically the first time a PDF is processed.
 
-```python
-from langchain_groq import ChatGroq
-llm_model = ChatGroq(model="llama-3.3-70b-versatile")
-```
+> **Note:** the default local Hugging Face model is small (0.5B parameters) so it runs on any laptop CPU. It answers questions about the document well but may answer off-topic questions from its own knowledge instead of saying "I don't know". For the most reliable, document-grounded answers use Groq, or a larger local model via `HF_MODEL` / `OLLAMA_MODEL`.
 
 ---
 
