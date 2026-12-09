@@ -1,7 +1,25 @@
+# Python
 venv/
-.venv
+.venv/
 __pycache__/
+*.pyc
+
+# Secrets
 .env
+.streamlit/secrets.toml
+
+# Generated vector index
 vectorstore/
 *.faiss
+*.pkl
 *.db
+
+# User uploads (keep the sample document)
+pdfs/*
+!pdfs/ingestion_document.pdf
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
