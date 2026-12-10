@@ -8,8 +8,8 @@ from vector_database import (
 )
 from rag_pipeline import answer_query, retrieve_docs
 
-st.set_page_config(page_title="LawBot RAG", layout="wide")
-st.title("⚖️ LawBot - RAG + LLM + AI Legal Aid")
+st.set_page_config(page_title="LegalLens", layout="wide")
+st.title("⚖️ LegalLens - RAG + LLM + AI Legal Aid")
 
 # -----------------------------
 # PDF upload
@@ -49,7 +49,7 @@ user_query = st.text_area(
     placeholder="Ask anything from the uploaded PDF...",
 )
 
-ask_question = st.button("Ask LawBot")
+ask_question = st.button("Ask LegalLens")
 
 # -----------------------------
 # Handle question submission

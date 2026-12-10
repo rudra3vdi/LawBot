@@ -90,7 +90,7 @@ def get_context(documents):
 # -----------------------------
 NO_ANSWER = "I don't know based on the provided document."
 
-system_prompt = f"""You are LawBot, a legal document assistant.
+system_prompt = f"""You are LegalLens, a legal document assistant.
 Answer the user's question using ONLY the information in the context provided.
 Do not use outside knowledge, even if you know the answer.
 If the answer is not present in the context, reply exactly: "{NO_ANSWER}\""""

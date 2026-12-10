@@ -1,6 +1,6 @@
-# LawBot – RAG + LLM + AI Legal Aid
+# LegalLens – RAG + LLM + AI Legal Aid
 
-LawBot is a Retrieval-Augmented Generation (RAG) based AI Legal Assistant designed to provide context-grounded answers from uploaded legal PDF documents. The system ensures responses are strictly derived from document content, minimizing hallucinations and improving reliability for legal research and analysis.
+LegalLens is a Retrieval-Augmented Generation (RAG) based AI Legal Assistant designed to provide context-grounded answers from uploaded legal PDF documents. The system ensures responses are strictly derived from document content, minimizing hallucinations and improving reliability for legal research and analysis.
 
 The architecture supports both local and cloud-based large language models, making it flexible for development, experimentation, and deployment.
 
@@ -8,7 +8,7 @@ The architecture supports both local and cloud-based large language models, maki
 
 ## Overview
 
-LawBot enables the users to:
+LegalLens enables the users to:
 
 - Upload legal documents (acts, case files, contracts, policies, etc.)
 - Perform semantic search over document content
@@ -73,7 +73,7 @@ The system follows a modular RAG pipeline separating document processing, retrie
 ## Project Structure
 
 ```
-LawBot/
+LegalLens/
 │
 ├── frontend.py           # Streamlit application
 ├── rag_pipeline.py       # Retrieval and LLM integration
@@ -91,8 +91,8 @@ LawBot/
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/rudra3vdi/LawBot.git
-cd LawBot
+git clone https://github.com/rudra3vdi/LegalLens.git
+cd LegalLens
 ```
 
 ### 2. Create Virtual Environment
@@ -135,7 +135,7 @@ Then pick one backend with `LLM_PROVIDER` in `.env`:
 | `ollama` (local) | Ollama from https://ollama.com/download, then `ollama pull deepseek-r1:1.5b` |
 | `huggingface` (local) | Nothing extra; the model is downloaded on first run |
 
-If `LLM_PROVIDER` is left empty, LawBot uses Groq when `GROQ_API_KEY` is set and the local Hugging Face model otherwise. Model names can be changed with `GROQ_MODEL`, `OLLAMA_MODEL` and `HF_MODEL`.
+If `LLM_PROVIDER` is left empty, LegalLens uses Groq when `GROQ_API_KEY` is set and the local Hugging Face model otherwise. Model names can be changed with `GROQ_MODEL`, `OLLAMA_MODEL` and `HF_MODEL`.
 
 The embedding model is downloaded automatically the first time a PDF is processed.
 
