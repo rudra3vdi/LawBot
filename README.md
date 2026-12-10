@@ -171,3 +171,9 @@ The prompt design enforces:
 
 This ensures document-grounded, reliable outputs suitable for legal assistance workflows.
 
+
+---
+
+## Author
+
+**Rudra Trivedi** – [@rudra3vdi](https://github.com/rudra3vdi)
